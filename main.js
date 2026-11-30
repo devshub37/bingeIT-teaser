@@ -50,6 +50,8 @@
   const rightLogo = document.getElementById("logo-right");
   const portalCue = document.getElementById("portal-cue");
   const comingSoonBanner = document.getElementById("coming-soon-banner");
+  const shareBtn = document.getElementById("share-btn");
+  const shareBtnLabel = document.getElementById("share-btn-label");
 
   function getMaxRevealScroll() {
     const vh = window.innerHeight || 1;
@@ -89,12 +91,20 @@
       portalCue.style.pointerEvents = cueOpacity > 0.05 ? "auto" : "none";
     }
 
+    const bannerLinear = Math.min(1, Math.max(0, (progress - 0.54) / 0.36));
+    const bannerEase = 1 - Math.pow(1 - bannerLinear, 3);
+
     if (comingSoonBanner) {
-      const bannerLinear = Math.min(1, Math.max(0, (progress - 0.54) / 0.36));
-      const bannerEase = 1 - Math.pow(1 - bannerLinear, 3);
       const bannerScale = 0.94 + 0.06 * bannerEase;
       comingSoonBanner.style.opacity = bannerEase.toFixed(3);
       comingSoonBanner.style.transform = `translate(-50%, -50%) scale(${bannerScale.toFixed(3)})`;
+    }
+
+    if (shareBtn) {
+      const shareY = 8 * (1 - bannerEase);
+      shareBtn.style.opacity = bannerEase.toFixed(3);
+      shareBtn.style.transform = `translate3d(-50%, ${shareY.toFixed(2)}px, 0)`;
+      shareBtn.style.pointerEvents = bannerEase > 0.25 ? "auto" : "none";
     }
   }
 
@@ -123,6 +133,61 @@
         top: Math.round(getMaxRevealScroll()),
         behavior: prefersReducedMotion ? "auto" : "smooth",
       });
+    });
+  }
+
+  // Share button: native Web Share API with clipboard fallback
+  if (shareBtn) {
+    let copiedTimer = 0;
+
+    const showFeedback = (text) => {
+      if (shareBtnLabel) shareBtnLabel.textContent = text;
+      shareBtn.classList.add("is-copied");
+      window.clearTimeout(copiedTimer);
+      copiedTimer = window.setTimeout(() => {
+        if (shareBtnLabel) shareBtnLabel.textContent = "SHARE";
+        shareBtn.classList.remove("is-copied");
+      }, 2200);
+    };
+
+    const copyUrlToClipboard = async (url) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        return true;
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = url;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return copied;
+    };
+
+    shareBtn.addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: "BingeIt — Coming Soon",
+            url: shareUrl,
+          });
+          showFeedback("SHARED");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await copyUrlToClipboard(shareUrl);
+        showFeedback("LINK COPIED");
+      } catch {
+        showFeedback("COPY FAILED");
+      }
     });
   }
 

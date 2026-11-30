@@ -53,6 +53,16 @@
   const shareBtn = document.getElementById("share-btn");
   const shareBtnLabel = document.getElementById("share-btn-label");
 
+  let lastStageHeight = 0;
+
+  function syncStageHeight() {
+    const vh = window.innerHeight || 0;
+    if (vh > 0 && vh !== lastStageHeight) {
+      lastStageHeight = vh;
+      document.documentElement.style.setProperty("--stage-h", `${vh}px`);
+    }
+  }
+
   function getMaxRevealScroll() {
     const vh = window.innerHeight || 1;
     if (portalTrack) {
@@ -112,6 +122,7 @@
 
   function syncPortal() {
     scrollRafId = 0;
+    syncStageHeight();
     if (prefersReducedMotion) {
       applyPortalProgress(1);
       return;
@@ -125,6 +136,10 @@
     if (!scrollRafId) {
       scrollRafId = window.requestAnimationFrame(syncPortal);
     }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleSyncPortal, { passive: true });
   }
 
   if (portalCue) {

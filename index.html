@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BingeIt — Coming Soon.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="BingeIt — Coming Soon">
+  <meta property="og:description" content="BingeIt — Coming Soon.">
+  <title>BingeIt — Coming Soon</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Aspekta-900.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Aspekta-300.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <video
+    id="bg-video"
+    class="site-bg-video"
+    src="videos/observe-hero.mp4"
+    muted
+    autoplay
+    loop
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+
+  <div id="vortex-container" class="vortex-container" aria-hidden="true"></div>
+
+  <main class="portal-track" id="portal-track">
+    <section class="portal-stage" aria-label="BingeIt Coming Soon Reveal">
+      <div class="coming-soon-banner" id="coming-soon-banner">
+        <div class="banner-kicker">
+          <span class="banner-dot" aria-hidden="true"></span>
+          <span>BINGEIT</span>
+        </div>
+        <h1 class="banner-title">COMING SOON</h1>
+      </div>
+
+      <div class="portal-panel portal-panel--left" id="portal-left" aria-hidden="true"></div>
+      <div class="portal-panel portal-panel--right" id="portal-right" aria-hidden="true"></div>
+
+      <div class="portal-wordmark" id="portal-wordmark" aria-hidden="true">
+        <img
+          src="brand/binge-left.png"
+          alt=""
+          class="portal-logo-part portal-logo-part--left"
+          id="logo-left"
+          draggable="false"
+        >
+        <img
+          src="brand/it-right.png"
+          alt=""
+          class="portal-logo-part portal-logo-part--right"
+          id="logo-right"
+          draggable="false"
+        >
+      </div>
+
+      <button
+        type="button"
+        class="portal-cue"
+        id="portal-cue"
+        aria-label="Scroll to enter BingeIt reveal"
+      >
+        <span>SCROLL TO ENTER</span>
+        <span class="portal-cue-arrow" aria-hidden="true">↓</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
